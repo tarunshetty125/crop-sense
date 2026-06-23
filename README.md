@@ -239,8 +239,11 @@ AgriSense/
 ├── docs/
 │   ├── technical_audit.md        # Complete technical documentation
 │   ├── phase1_report.md          # Phase 1 academic report
-│   ├── diagrams/                 # 7 architecture diagrams (PNG)
+│   ├── diagrams/                 # 13 diagrams (architecture, DFD, UML)
 │   └── screenshots/              # UI screenshots + EDA plots
+├── review/
+│   ├── CropSense_Phase1_PPT.pptx # Review 1 — PPT presentation
+│   └── CropSense_Review2.ipynb   # Review 2 — Jupyter Notebook (full ML pipeline)
 └── README.md
 ```
 
@@ -294,8 +297,29 @@ AgriSense/
 |----------|----------|----------|
 | **Technical Audit** | `docs/technical_audit.md` | Architecture, ML pipeline, API docs |
 | **Phase 1 Report** | `docs/phase1_report.md` | Title, problem statement, lit survey, accuracy |
-| **Diagrams** | `docs/diagrams/` | 7 architecture & pipeline diagrams |
+| **Diagrams** | `docs/diagrams/` | 13 diagrams (architecture, DFD, use case, sequence, activity, class) |
 | **Screenshots** | `docs/screenshots/` | UI screenshots + EDA plots |
+
+---
+
+## Review Materials
+
+| Review | File | How to Use |
+|--------|------|------------|
+| **Review 1** | `review/CropSense_Phase1_PPT.pptx` | Open in PowerPoint / Google Slides |
+| **Review 2** | `review/CropSense_Review2.ipynb` | Run with `jupyter notebook review/CropSense_Review2.ipynb` |
+
+### Running the Jupyter Notebook
+
+```bash
+# From project root (make sure venv is activated)
+pip install jupyter
+jupyter notebook review/CropSense_Review2.ipynb
+```
+
+Then click **Cell → Run All** to execute all 27 code cells.
+
+The notebook covers: Data Loading → EDA → Preprocessing → 5-Model Training → Model Comparison → Fertilizer Model → Disease Detection (27-feature pipeline) → Live Predictions → Results Summary.
 
 ---
 
