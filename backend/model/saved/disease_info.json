@@ -1,0 +1,27 @@
+{
+  "Healthy": {
+    "description": "The plant appears healthy with no visible signs of disease.",
+    "treatment": "Continue regular care and monitoring. Ensure proper watering and nutrition.",
+    "severity": "None"
+  },
+  "Bacterial Blight": {
+    "description": "Bacterial blight causes water-soaked lesions on leaves that turn brown and dry.",
+    "treatment": "Remove infected leaves, apply copper-based bactericides, improve air circulation.",
+    "severity": "High"
+  },
+  "Leaf Spot": {
+    "description": "Fungal leaf spots appear as circular brown or black spots on leaves.",
+    "treatment": "Apply fungicide, remove affected leaves, avoid overhead watering.",
+    "severity": "Medium"
+  },
+  "Rust": {
+    "description": "Rust disease shows as orange-brown pustules on leaf undersides.",
+    "treatment": "Apply sulfur-based fungicide, remove infected parts, improve plant spacing.",
+    "severity": "Medium"
+  },
+  "Powdery Mildew": {
+    "description": "White powdery coating on leaves and stems caused by fungal infection.",
+    "treatment": "Apply neem oil or potassium bicarbonate spray, ensure good air circulation.",
+    "severity": "Low to Medium"
+  }
+}

@@ -1,0 +1,14 @@
+.fert-layout { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); padding-bottom: var(--space-3xl); }
+.fert-form { padding: var(--space-xl); }
+.fert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-bottom: var(--space-lg); }
+
+.fert-result { padding: var(--space-xl); }
+.fert-result-header { text-align: center; padding-bottom: var(--space-xl); border-bottom: 1px solid var(--glass-border); margin-bottom: var(--space-xl); }
+.fert-icon { font-size: 3rem; display: block; margin-bottom: var(--space-sm); }
+.fert-result-header h2 { font-size: 1.8rem; color: var(--green-300); margin-bottom: var(--space-md); }
+
+.fert-tip { background: var(--bg-tertiary); padding: var(--space-lg); border-radius: var(--radius-md); }
+.fert-tip h3 { font-size: 1rem; margin-bottom: var(--space-sm); color: var(--green-400); }
+.fert-tip p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; }
+
+@media (max-width: 900px) { .fert-layout { grid-template-columns: 1fr; } }

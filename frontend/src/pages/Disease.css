@@ -1,0 +1,79 @@
+.disease-layout { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); padding-bottom: var(--space-3xl); }
+
+.manual-form, .upload-section { padding: var(--space-xl); }
+.form-title { font-size: 1.3rem; color: var(--green-400); margin-bottom: 4px; }
+.form-subtitle { font-size: 0.85rem; color: var(--text-muted); margin-bottom: var(--space-lg); }
+
+.disease-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.full-width { grid-column: 1 / -1; }
+
+.slider-compact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+.slider-compact .slider-input { flex: 1; }
+.slider-value-compact {
+  font-weight: 700;
+  color: var(--green-400);
+  min-width: 45px;
+  text-align: right;
+  font-size: 0.95rem;
+}
+
+.drop-zone {
+  border: 2px dashed var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3xl) var(--space-xl);
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-bottom: var(--space-md);
+  overflow: hidden;
+}
+.drop-zone:hover, .drop-zone.drag-active {
+  border-color: var(--green-500);
+  background: rgba(34, 197, 94, 0.05);
+}
+.drop-zone.has-preview { padding: 0; }
+
+.drop-content { display: flex; flex-direction: column; align-items: center; gap: var(--space-sm); }
+.drop-icon { font-size: 3rem; }
+.drop-content h3 { color: var(--text-secondary); font-size: 1.1rem; }
+.drop-content p { color: var(--text-muted); font-size: 0.85rem; }
+.drop-formats { font-size: 0.7rem; color: var(--text-muted); padding: 4px 10px; background: var(--bg-tertiary); border-radius: var(--radius-full); }
+
+.preview-img { width: 100%; height: 260px; object-fit: cover; border-radius: var(--radius-md); }
+.file-name { font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-bottom: var(--space-md); }
+
+.disease-result { padding: var(--space-xl); }
+.disease-header { text-align: center; padding-bottom: var(--space-xl); border-bottom: 1px solid var(--glass-border); margin-bottom: var(--space-xl); }
+.disease-icon { font-size: 3rem; display: block; margin-bottom: var(--space-sm); }
+.disease-header h2 { font-size: 1.8rem; color: var(--green-300); margin-bottom: var(--space-md); }
+
+.disease-details { display: flex; flex-direction: column; gap: var(--space-lg); }
+.detail-row { display: flex; justify-content: space-between; padding: 10px 16px; background: var(--bg-tertiary); border-radius: var(--radius-md); }
+.detail-label { color: var(--text-muted); font-size: 0.85rem; }
+.detail-value { font-weight: 700; font-size: 0.9rem; }
+
+.detail-section { background: var(--bg-tertiary); padding: var(--space-lg); border-radius: var(--radius-md); }
+.detail-section h3 { font-size: 0.95rem; margin-bottom: var(--space-sm); color: var(--green-400); }
+.detail-section p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; }
+.detail-section.treatment { border-left: 3px solid var(--green-500); }
+
+.diagnosis-list { display: flex; flex-direction: column; gap: var(--space-sm); margin-top: var(--space-sm); }
+.diagnosis-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+.diag-info { display: flex; align-items: center; gap: var(--space-sm); }
+.diag-rank { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); width: 24px; }
+.diag-name { font-weight: 500; }
+
+@media (max-width: 900px) {
+  .disease-layout { grid-template-columns: 1fr; }
+  .disease-form-grid { grid-template-columns: 1fr; }
+}

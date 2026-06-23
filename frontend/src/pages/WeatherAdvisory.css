@@ -1,0 +1,45 @@
+.weather-layout { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); padding-bottom: var(--space-3xl); }
+.weather-form { padding: var(--space-xl); }
+.weather-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); margin-bottom: var(--space-xl); }
+
+.slider-row { display: flex; align-items: center; gap: var(--space-md); }
+.slider-row .slider-input { flex: 1; }
+.slider-val {
+  min-width: 60px; text-align: right; font-weight: 700;
+  color: var(--green-400); font-size: 0.95rem;
+}
+
+.weather-result { display: flex; flex-direction: column; gap: var(--space-lg); }
+
+.risk-card {
+  display: flex; align-items: center; gap: var(--space-xl); padding: var(--space-xl);
+}
+.risk-circle {
+  width: 100px; height: 100px; border-radius: 50%;
+  border: 4px solid var(--risk-color, var(--green-400));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.risk-score { font-size: 2rem; font-weight: 800; color: var(--text-primary); line-height: 1; }
+.risk-label { font-size: 0.7rem; color: var(--text-muted); }
+.risk-card h3 { font-size: 1.2rem; color: var(--text-primary); margin-bottom: 4px; }
+.risk-level { font-weight: 700; font-size: 1.1rem; }
+
+.advisory-list { display: flex; flex-direction: column; gap: var(--space-md); }
+.advisory-card { padding: var(--space-lg); border-radius: var(--radius-lg) !important; }
+.advisory-card h4 { font-size: 1rem; margin-bottom: var(--space-sm); color: var(--text-primary); }
+.adv-message { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: var(--space-md); }
+.adv-action {
+  background: var(--bg-tertiary); padding: 8px 12px; border-radius: var(--radius-sm);
+  font-size: 0.82rem; color: var(--text-secondary); display: flex; gap: var(--space-sm);
+}
+.adv-action-label { font-weight: 700; color: var(--green-400); white-space: nowrap; }
+
+.season-tip { padding: var(--space-lg); border-left: 3px solid var(--green-500); }
+.season-tip h4 { color: var(--green-400); margin-bottom: var(--space-sm); }
+.season-tip p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; }
+
+@media (max-width: 900px) {
+  .weather-layout { grid-template-columns: 1fr; }
+  .weather-form-grid { grid-template-columns: 1fr; }
+}

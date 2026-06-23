@@ -1,0 +1,31 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+*.pkl
+
+# Node
+node_modules/
+dist/
+
+# Environment
+.env
+.env.local
+
+# Uploads
+backend/uploads/*.jpg
+backend/uploads/*.png
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

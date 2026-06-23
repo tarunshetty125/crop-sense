@@ -1,30 +1,311 @@
-# AgriSense
+# 🌾 CropSense — ML-Powered Crop Intelligence Platform
 
-Welcome to the AgriSense GitHub repository! AgriSense is an online platform that provides data-driven decisions about crop planting and rotation, taking into account seasonal demand, weather conditions, and soil quality.  This repository contains the source code and development history of the AgriSense platform.
+A full-stack **Data Science** project using **Python + ML + React + MySQL**.  
+Cross-platform: works on **Windows**, **macOS**, and **Linux**.
 
-## Structure
+---
 
-The repository is structured as follows:
+## Features
 
-backend: This directory contains the backend code of the AgriSense platform, including the API endpoints, MySQL database, and business logic implemented in Python.
+| Module | ML Model | Accuracy | Description |
+|--------|----------|----------|-------------|
+| 🌾 **Crop Recommendation** | Random Forest (best of 5) | **98.41%** | Predict best crop from soil/climate data |
+| 🧪 **Fertilizer Advisor** | Decision Tree | **99.50%** | Recommend fertilizer based on conditions |
+| 🦠 **Disease Detection** | Random Forest (27 image features) | **99.00%** | Detect plant diseases from leaf images |
+| 🌦️ **Weather Advisory** | Rule Engine | — | Risk scoring + farming advisories |
+| 📊 **Yield Estimator** | Factor Model | — | Yield + revenue estimation |
 
-frontend: Here, you will find the frontend code for the AgriSense platform, implemented using JavaScript and React. This directory also includes the HTML, CSS, and JavaScript files for the user interface.
+**11 Pages**: Landing • Login • Register • Dashboard • Crop Prediction • Fertilizer • Disease Detection • Weather Advisory • Yield Estimator • EDA Insights • Crop Encyclopedia
 
-model: This directory contains the trained Generative AI models, gpt-3.5, used by AgriSense to enhance the platform's capabilities. The models are implemented using Python-based AI/ML libraries, and they play a crucial role in solving specific problems.
+---
 
+## Tech Stack
 
+| Layer | Technology |
+|-------|-----------|
+| **Frontend** | React 18 + Vite + Vanilla CSS (Glassmorphism dark theme) |
+| **Backend** | Python 3.9+ + Flask + REST API |
+| **ML** | scikit-learn, NumPy, Pandas, Matplotlib, Pillow |
+| **Database** | MySQL 8+ (via XAMPP or standalone) |
+| **Auth** | JWT (Flask-JWT-Extended) + bcrypt |
 
+---
 
+## Setup Guide
 
-### Purpose
+### Prerequisites
 
-The purpose of this repository is to provide a collaborative space for the development and improvement of the AgriSense platform. By making the repository publicly accessible, we aim to foster community engagement by allowing developers, contributors, and users to explore the codebase, report issues, and suggest enhancements.
+| Software | Download | Notes |
+|----------|----------|-------|
+| **Python 3.9+** | https://www.python.org/downloads/ | ✅ Check "Add Python to PATH" on Windows |
+| **Node.js 18+** | https://nodejs.org/ | LTS version recommended |
+| **MySQL 8+** | Via XAMPP or standalone | See database setup below |
 
-### How Generative AI Models are Solving the Problem
+---
 
-AgriSense leverages the openAI model to enhance the platform's functionality, particularly in providing crop suggestions based on answered prompts. The model has been fine-tuned to process and interpret the user's prompts. These models utilize cutting-edge techniques in natural language processing to generate accurate and meaningful responses to user prompts.
+### Step 1: Database Setup (XAMPP Recommended)
 
-By incorporating Generative AI models into AgriSense, we enable users to answer prompts on their farm's condition, such as the altitude, annual rainfall, temperature, and soil type, and receive relevant crop suggestions. This significantly optimizes the farmer's profits, as users can obtain concise insights about the crops they can grow to meet seasonal demand. It provides data-driven tools and recommendations, making AgriSense a powerful platform for precise farming.
+#### Option A: XAMPP (Recommended for Windows)
+1. Download & install **XAMPP** from https://www.apachefriends.org/
+2. Open **XAMPP Control Panel**
+3. Click **Start** next to **MySQL**
+4. ✅ Done! MySQL runs on `localhost:3306` with user `root` and no password
 
+> XAMPP's default settings match CropSense's `config.py` — **no configuration needed**.
 
+#### Option B: Standalone MySQL
+```bash
+# If using standalone MySQL, set credentials via environment variables:
 
+# macOS / Linux
+export DB_PASSWORD=yourpassword
+export DB_PORT=3306
+
+# Windows CMD
+set DB_PASSWORD=yourpassword
+set DB_PORT=3306
+
+# Windows PowerShell
+$env:DB_PASSWORD="yourpassword"
+$env:DB_PORT="3306"
+```
+
+---
+
+### Step 2: Backend Setup (with Virtual Environment)
+
+Using a **Python virtual environment (venv)** is highly recommended to isolate project dependencies and avoid conflicts with system packages.
+
+#### Windows (CMD / PowerShell)
+
+```cmd
+cd backend
+
+:: Create virtual environment
+python -m venv venv
+
+:: Activate it (CMD)
+venv\Scripts\activate
+
+:: OR Activate it (PowerShell)
+.\venv\Scripts\Activate.ps1
+
+:: Install dependencies
+pip install -r requirements.txt
+```
+
+> **PowerShell Note**: If you get a script execution error, run this first:
+> ```powershell
+> Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+> ```
+
+#### macOS / Linux
+
+```bash
+cd backend
+
+# Create virtual environment
+python3 -m venv venv
+
+# Activate it
+source venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+#### Verify venv is active
+You should see `(venv)` at the start of your terminal prompt:
+```
+(venv) C:\Users\YourName\Desktop\AgriSense\backend>     # Windows
+(venv) ~/Desktop/AgriSense/backend$                      # macOS/Linux
+```
+
+> **Deactivate** when done: just type `deactivate`
+
+---
+
+### Step 3: Generate Data & Train ML Models
+
+```bash
+# Make sure venv is activated!
+
+# Generate synthetic datasets
+python model/generate_data.py
+
+# Train all 3 ML models
+python model/train_crop_model.py
+python model/train_fertilizer_model.py
+python model/train_disease_model.py
+```
+
+**Windows** — use backslashes:
+```cmd
+python model\generate_data.py
+python model\train_crop_model.py
+python model\train_fertilizer_model.py
+python model\train_disease_model.py
+```
+
+You should see accuracy results printed for each model.
+
+---
+
+### Step 4: Start Backend Server
+
+```bash
+# Make sure venv is activated and you're in the backend/ folder
+python app.py
+```
+
+Backend runs at: **http://localhost:5001**
+
+You should see:
+```
+🌾 CropSense Backend Starting...
+✅ Database initialized
+🤖 Loading ML models...
+   ✅ Crop recommendation model loaded
+   ✅ Fertilizer recommendation model loaded
+   ✅ Disease detection model loaded
+🚀 Server running at http://localhost:5001
+```
+
+---
+
+### Step 5: Frontend Setup (New Terminal)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend runs at: **http://localhost:5173**
+
+---
+
+### Quick Start Summary
+
+```bash
+# Terminal 1 — Backend
+cd backend
+python -m venv venv               # Create venv (first time only)
+source venv/bin/activate           # macOS/Linux
+# venv\Scripts\activate            # Windows CMD
+pip install -r requirements.txt    # First time only
+python app.py
+
+# Terminal 2 — Frontend
+cd frontend
+npm install                        # First time only
+npm run dev
+```
+
+---
+
+## Project Structure
+
+```
+AgriSense/
+├── backend/
+│   ├── app.py                    # Flask API server (1295 lines, 15+ endpoints)
+│   ├── config.py                 # Cross-platform config (XAMPP-ready)
+│   ├── requirements.txt          # Python dependencies
+│   ├── venv/                     # Virtual environment (created by you)
+│   ├── db/
+│   │   └── schema.sql            # MySQL schema (6 tables)
+│   ├── data/
+│   │   └── crop_info.json        # 22 crops encyclopedia data
+│   ├── model/
+│   │   ├── train_crop_model.py   # 5-model comparison (RF, SVM, KNN, DT, LR)
+│   │   ├── train_fertilizer_model.py
+│   │   ├── train_disease_model.py  # 27-feature image pipeline
+│   │   ├── generate_data.py
+│   │   ├── saved/                # Trained .pkl models
+│   │   └── plots/                # 12 EDA visualizations
+│   └── uploads/                  # User-uploaded disease images
+├── frontend/
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   └── src/
+│       ├── App.jsx               # Router (11 routes)
+│       ├── index.css             # Design system (glassmorphism)
+│       ├── pages/                # 10 page components
+│       ├── components/           # Navbar
+│       ├── hooks/                # Auth context (JWT)
+│       └── utils/                # API helpers
+├── docs/
+│   ├── technical_audit.md        # Complete technical documentation
+│   ├── phase1_report.md          # Phase 1 academic report
+│   ├── diagrams/                 # 7 architecture diagrams (PNG)
+│   └── screenshots/              # UI screenshots + EDA plots
+└── README.md
+```
+
+---
+
+## ML Model Accuracies
+
+### Crop Recommendation (5 models compared)
+
+| # | Model | Accuracy | Selected? |
+|---|-------|----------|-----------|
+| 1 | **Random Forest** | **98.41%** | ✅ Best |
+| 2 | SVM | 97.27% | |
+| 3 | Decision Tree | 97.05% | |
+| 4 | KNN | 96.59% | |
+| 5 | Logistic Regression | 95.23% | |
+
+### Other Models
+
+| Model | Algorithm | Accuracy |
+|-------|----------|----------|
+| Fertilizer Advisor | Decision Tree | **99.50%** |
+| Disease Detection | Random Forest (27 features) | **99.00%** |
+
+---
+
+## API Endpoints
+
+| Method | Route | Description |
+|--------|-------|-------------|
+| POST | `/api/auth/register` | Register user |
+| POST | `/api/auth/login` | Login → JWT token |
+| GET | `/api/auth/profile` | Get user profile |
+| POST | `/api/predict/crop` | Crop recommendation (7 features) |
+| POST | `/api/predict/fertilizer` | Fertilizer recommendation (8 features) |
+| POST | `/api/predict/disease` | Disease detection (image upload) |
+| POST | `/api/predict/disease/manual` | Disease detection (symptom form) |
+| POST | `/api/predict/yield` | Yield estimation (7 inputs) |
+| POST | `/api/advisory/weather` | Weather risk advisory (6 params) |
+| GET | `/api/crops` | Crop encyclopedia (22 crops) |
+| GET | `/api/eda/plots` | EDA visualization list |
+| GET | `/api/eda/model-results` | Model comparison data |
+| GET | `/api/analytics/dashboard` | Dashboard statistics |
+| GET | `/api/health` | Health check |
+
+---
+
+## Documentation
+
+| Document | Location | Contents |
+|----------|----------|----------|
+| **Technical Audit** | `docs/technical_audit.md` | Architecture, ML pipeline, API docs |
+| **Phase 1 Report** | `docs/phase1_report.md` | Title, problem statement, lit survey, accuracy |
+| **Diagrams** | `docs/diagrams/` | 7 architecture & pipeline diagrams |
+| **Screenshots** | `docs/screenshots/` | UI screenshots + EDA plots |
+
+---
+
+## Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| `ModuleNotFoundError` | Activate venv: `source venv/bin/activate` or `venv\Scripts\activate` |
+| Port 5000 busy (macOS) | We use port **5001** by default |
+| MySQL connection refused | Start MySQL in XAMPP Control Panel |
+| PowerShell script error | Run: `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned` |
+| XAMPP MySQL different port | Set: `set DB_PORT=3307` before running `python app.py` |
+| `npm: command not found` | Install Node.js from https://nodejs.org/ |
